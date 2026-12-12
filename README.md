@@ -9,7 +9,7 @@ Yıldızların oluşumunu, gelişimini, fiziksel değişimlerini ve yaşamların
 | Dosya | Açıklama |
 |---|---|
 | `StarLifeSim-Tasinabilir-3.0.0.exe` | Taşınabilir: kurulum gerekmez, çift tıklayıp aç. |
-| `Star Life Sim Setup 3.0.0.exe` | Kurulum sihirbazı: Başlat menüsüne ve masaüstüne kısayol ekler. |
+| `Star.Life.Sim.Setup.3.0.0.exe` | Kurulum sihirbazı: Başlat menüsüne ve masaüstüne kısayol ekler. |
 
 > Dosyalar dijital olarak imzalı değildir; Windows "SmartScreen" uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** ile açılır. İnternet bağlantısı gerekmez.
 
