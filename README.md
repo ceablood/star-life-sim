@@ -1,0 +1,27 @@
+# Star Life Sim — Yıldız Evrimi Simülasyonu
+
+Yıldızların oluşumunu, gelişimini, fiziksel değişimlerini ve yaşamlarının son evrelerini 3B görselleştirme, gerçek zamanlı grafikler ve eğitim modülleriyle anlatan **öğretici masaüstü simülasyonu** (Windows, Türkçe).
+
+## İndir
+
+**[Son sürümü indir (Releases)](../../releases/latest)**
+
+| Dosya | Açıklama |
+|---|---|
+| `StarLifeSim-Tasinabilir-3.0.0.exe` | Taşınabilir: kurulum gerekmez, çift tıklayıp aç. |
+| `Star Life Sim Setup 3.0.0.exe` | Kurulum sihirbazı: Başlat menüsüne ve masaüstüne kısayol ekler. |
+
+> Dosyalar dijital olarak imzalı değildir; Windows "SmartScreen" uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** ile açılır. İnternet bağlantısı gerekmez.
+
+## Neler var?
+
+- **Yıldız simülatörü:** moleküler buluttan kalıntıya kadar bütün yaşam; kütle, metal bolluğu, dönme ve kütle kaybı ayarları; 3B görünüm (GPU/WebGL2 ya da CPU işleyici), tıklanabilir kesit, 5 kamera modu, zaman kontrolleri, kaydet/yükle.
+- **Bilimsel inceleme:** 13 gerçek zamanlı grafik ve H-R diyagramı, CSV dışa aktarma.
+- **17 laboratuvar:** yıldız oluşumu, Güneş, yıldızın içi, füzyon, tayf ve renk, kümeler ve yaş, değişen yıldızlar, çift yıldızlar ve kütleçekim dalgaları, yıldız kalıntıları, elementlerin kökeni, çekirdek haritası (s/r süreci), gezegen oluşumu, yörüngeler, yaşanabilir bölge, ötegezegenler, yıldız nüfusu, boyut karşılaştırma.
+- **Karşılaştırma araçları:** yıldız karşılaştırma, H-R yarışı, araştırma görevleri.
+- **Eğitim:** 43 konu anlatımı, 241 terimlik sözlük, 221 soruluk sınav, 22 sınıf etkinliği, 14 ders planlı öğretmen kılavuzu, kavram kartları, gökyüzü rehberi (Türkiye’den gerçek zamanlı), kozmik zaman çizelgesi, bilim insanları, ünlü yıldız olayları, meraklı sorular, hesap makinesi.
+- **Bilimsel dürüstlük:** model çıktıları ile ölçülmüş referans veriler ayrı gösterilir; "Model ve gerçek" sayfası sapmaları sayısal olarak verir. MESA/Astropy/NASA/ESA veri hatları entegre değildir.
+
+## Sistem gereksinimleri
+
+Windows 10/11 (64 bit). Ekran kartı önerilir ama zorunlu değildir: WebGL2 yoksa CPU işleyici devreye girer.
