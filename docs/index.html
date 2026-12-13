@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Life Sim — Yıldız Evrimi Simülasyonu · İndir</title>
+<meta name="description" content="Yıldızların doğumundan ölümüne kadar bütün yaşamını 3B, grafikler ve laboratuvarlarla öğreten ücretsiz Türkçe masaüstü simülasyonu.">
+<meta property="og:title" content="Star Life Sim — Yıldız Evrimi Simülasyonu">
+<meta property="og:description" content="Ücretsiz, Türkçe, çevrimdışı öğretici yıldız evrimi simülasyonu. Windows için indir.">
+<meta property="og:image" content="shot-sun.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #050814;
+    --panel: #0d1426;
+    --line: rgba(255, 255, 255, 0.1);
+    --text: #e8eefc;
+    --muted: #9fb0d0;
+    --acc: #ffc04d;
+    --acc2: #7fd3ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: radial-gradient(1200px 700px at 70% -10%, #1b2a55 0%, transparent 60%), radial-gradient(900px 600px at -10% 30%, #2a1648 0%, transparent 55%), var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  a { color: var(--acc2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 3px; }
+  .brand img { width: 38px; height: 38px; border-radius: 9px; }
+  .brand small { display: block; font-weight: 400; letter-spacing: 0; color: var(--muted); font-size: 12px; }
+  nav.top a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+  nav.top a:hover { color: var(--text); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 30px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 0 0 14px; }
+  .hero h1 span { background: linear-gradient(90deg, #ffd27a, #ff8a5c 50%, #c77dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { color: var(--muted); font-size: 18px; margin: 0 0 26px; }
+  .shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); width: 100%; display: block; }
+
+  .dl { display: flex; flex-direction: column; gap: 10px; max-width: 460px; }
+  .btn-main {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1a1208;
+    background: linear-gradient(135deg, #ffd27a, #ffa94d); border-radius: 14px; padding: 16px 22px;
+    font-size: 19px; font-weight: 800; box-shadow: 0 10px 30px rgba(255, 169, 77, 0.35); transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(255, 169, 77, 0.45); }
+  .btn-main svg { width: 28px; height: 28px; flex: none; }
+  .btn-main small { display: block; font-weight: 500; font-size: 13px; opacity: 0.8; }
+  .btn-alt { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+  .btn-alt:hover { border-color: var(--acc2); }
+  .btn-alt small { color: var(--muted); }
+  .meta { color: var(--muted); font-size: 13px; }
+  .meta b { color: var(--text); }
+  .note-os { display: none; background: rgba(127, 211, 255, 0.08); border: 1px solid rgba(127, 211, 255, 0.3); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+
+  section { padding: 46px 0; }
+  section h2 { font-size: 28px; margin: 0 0 8px; }
+  section p.sub { color: var(--muted); margin: 0 0 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card h3 { margin: 6px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .ic { font-size: 26px; }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 18px; }
+  .stat { text-align: center; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); border-radius: 12px; padding: 14px 6px; }
+  .stat b { display: block; font-size: 26px; color: var(--acc); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  .gallery figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .steps { counter-reset: s; display: grid; gap: 12px; }
+  .steps li { list-style: none; counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 56px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: #1a1208; font-weight: 800; display: grid; place-items: center; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  table.req { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.req td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.req td:first-child { color: var(--muted); width: 40%; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  .copy { font-family: Consolas, monospace; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 13px; word-break: break-all; }
+  .copy button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 4px 10px; cursor: pointer; flex: none; }
+  @media (max-width: 860px) {
+    .hero, .grid3, .grid2, .gallery { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    nav.top { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="icon.png" alt=""><div>STAR LIFE<small>Yıldız Evrimi Simülasyonu</small></div></div>
+    <nav class="top"><a href="#ozellikler">Özellikler</a><a href="#ekran">Ekranlar</a><a href="#kurulum">Kurulum</a><a href="#sss">SSS</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Bir yıldızın <span>bütün yaşamı</span>, bilgisayarında.</h1>
+      <p class="lead">Moleküler buluttan kara deliğe: 3B görselleştirme, gerçek zamanlı grafikler, 32 laboratuvar ve öğretmenler için hazır ders planları. Ücretsiz, Türkçe, internet gerektirmez.</p>
+      <div class="dl">
+        <a class="btn-main" id="dlMain" href="https://github.com/ceablood/star-life-sim/releases/latest/download/StarLifeSim-Kurulum.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm0 13 7.5 1.1v-7H3v5.9zM11.5 4.3 21 3v8.5h-9.5V4.3zm0 15.4L21 21v-8.5h-9.5v7.2z"/></svg>
+          <span>Windows için indir<small id="dlInfo">Tek tıkla kurulum · masaüstüne kısayol · ~120 MB</small></span>
+        </a>
+        <a class="btn-alt" href="https://github.com/ceablood/star-life-sim/releases/latest/download/StarLifeSim-Tasinabilir.exe">
+          <span>Taşınabilir sürüm <small>— kurulum yok, USB bellekten çalışır</small></span><span>⬇</span>
+        </a>
+        <div class="note-os" id="osNote">Bu uygulama şimdilik yalnızca <b>Windows 10/11</b> için hazırlanmıştır. Bağlantıyı bir Windows bilgisayara gönderebilirsin.</div>
+        <div class="meta">Son sürüm: <b id="ver">yükleniyor…</b> · <span id="date"></span> · <a href="https://github.com/ceablood/star-life-sim/releases">tüm sürümler</a></div>
+      </div>
+    </div>
+    <img class="shot" src="shot-sun.png" alt="Star Life Sim yıldız simülatörü ekranı: ana koldaki Güneş, evre bilgisi ve H-R diyagramı">
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>59</b><span>bölüm</span></div>
+    <div class="stat"><b>32</b><span>laboratuvar</span></div>
+    <div class="stat"><b>43</b><span>konu anlatımı</span></div>
+    <div class="stat"><b>241</b><span>sözlük terimi</span></div>
+    <div class="stat"><b>221</b><span>sınav sorusu</span></div>
+    <div class="stat"><b>14</b><span>ders planı</span></div>
+  </div>
+
+  <section id="ozellikler">
+    <h2>Neler öğrenirsin?</h2>
+    <p class="sub">Her bölüm bir şey anlatır; her grafik bir fizik yasasından hesaplanır.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">✦</div><h3>Yıldız simülatörü</h3><p>Kütle, metal bolluğu, dönme ve kütle kaybını seç; bulutun çöküşünden kalıntıya kadar 3B izle. Kesit modunda yıldızın içine bak.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>13 canlı grafik</h3><p>Yoğunluk, merkez sıcaklığı, ışıtma, yarıçap, element bollukları ve H-R diyagramı; veriyi CSV olarak indir.</p></div>
+      <div class="card"><div class="ic">🧪</div><h3>32 laboratuvar</h3><p>Füzyon, tayf, yıldız atmosferi, kümeler, çift yıldızlar, kara delikler, süpernova kalıntıları, kütleçekimsel mercek, asterosismoloji, kozmoloji, ötegezegenler ve daha fazlası.</p></div>
+      <div class="card"><div class="ic">✧</div><h3>Gökyüzü rehberi</h3><p>Türkiye’den bu gece hangi bulutsu, küme ya da süperdev görülür? Tarih, saat ve şehre göre gerçek zamanlı hesap.</p></div>
+      <div class="card"><div class="ic">🍎</div><h3>Öğretmenler için</h3><p>Adım adım ders planları, sınıf etkinlikleri, kavram yanılgıları, yazdırılabilir planlar ve öğrenci gözlem defteri.</p></div>
+      <div class="card"><div class="ic">⚖</div><h3>Bilimsel dürüstlük</h3><p>Model çıktıları ile ölçülmüş yıldız verileri ayrı gösterilir; “Model ve gerçek” sayfası sapmaları sayısal olarak verir.</p></div>
+    </div>
+  </section>
+
+  <section id="ekran">
+    <h2>Ekranlardan</h2>
+    <p class="sub">GPU ile ışın izlemeli 3B sahneler; ekran kartı olmayan bilgisayarlarda CPU işleyici devreye girer.</p>
+    <div class="gallery">
+      <figure><img src="shot-sun.png" alt="Ana koldaki Güneş"><figcaption>Ana koldaki Güneş: granülasyon ve lekeler</figcaption></figure>
+      <figure><img src="shot-rsg.png" alt="Kırmızı süperdev"><figcaption>15 M☉ yıldızın süperdev evresi</figcaption></figure>
+      <figure><img src="shot-cpu.png" alt="CPU işleyiciyle önyıldız"><figcaption>CPU işleyici: önyıldız, disk ve jetler</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="kurulum">
+    <h2>Kurulum 1 dakika</h2>
+    <ol class="steps">
+      <li><b>İndir ve aç.</b> Turuncu düğmeyle indirdiğin dosyayı çalıştır: soru sormadan kurulur, masaüstüne “Star Life Sim” kısayolu ekler ve uygulamayı açar. Kurulum istemiyorsan “Taşınabilir sürüm”ü seç.</li>
+      <li><b>Çalıştır.</b> Dosya dijital olarak imzalı olmadığı için Windows “Bilgisayarınız korundu” diyebilir: <b>Ek bilgi → Yine de çalıştır</b>.</li>
+      <li><b>Keşfet.</b> İlk açılışta 1 dakikalık rehberli tur seni karşılar. Her yerden arama için <b>Ctrl + P</b>.</li>
+    </ol>
+    <p class="sub" style="margin-top:18px">Paylaşmak için kısa bağlantı:</p>
+    <div class="copy"><span id="shareUrl">https://ceablood.github.io/star-life-sim/</span><button type="button" id="copyBtn">Kopyala</button></div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div class="card">
+        <h3>Sistem gereksinimleri</h3>
+        <table class="req">
+          <tr><td>İşletim sistemi</td><td>Windows 10 / 11 (64 bit)</td></tr>
+          <tr><td>Bellek</td><td>4 GB (8 GB önerilir)</td></tr>
+          <tr><td>Ekran kartı</td><td>WebGL2 destekli (yoksa CPU işleyici)</td></tr>
+          <tr><td>Disk</td><td>~400 MB</td></tr>
+          <tr><td>İnternet</td><td>Gerekmez</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Bu sürümde yeni</h3>
+        <div id="notes"><p>Sürüm notları yükleniyor…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sss">
+    <h2>Sık sorulan sorular</h2>
+    <details><summary>Ücretsiz mi?</summary><p>Evet, tamamen ücretsizdir; reklam ya da hesap gerekmez.</p></details>
+    <details><summary>Windows neden uyarı veriyor? Güvenli mi?</summary><p>Yayıncı “Star Life”tır; ancak uygulama henüz bir kod imzalama sertifikasıyla imzalanmadığı için Windows SmartScreen tanımadığı dosyalarda “bilinmeyen yayımcı” uyarısı gösterir. Uygulama internete veri göndermez; yalnızca istersen GitHub’dan yeni sürüm bilgisini okur (Ayarlar’dan kapatılabilir).</p></details>
+    <details><summary>Kurulum mu taşınabilir mi?</summary><p>Kurulum dosyası tek tıkla kurulur; Başlat menüsüne ve masaüstüne kısayol ekler, Ayarlar → Uygulamalar’dan kaldırılabilir. Taşınabilir sürüm tek bir dosyadır; USB bellekten ya da okul bilgisayarlarında kurulum yetkisi olmadan çalışır.</p></details>
+    <details><summary>Okulda / sınıfta kullanabilir miyim?</summary><p>Evet. Öğretmen kılavuzunda hazır ders planları, uygulamada sınıf etkinlikleri ve öğrencilerin teslim edebileceği gözlem defteri raporları vardır.</p></details>
+    <details><summary>Mac ya da Linux sürümü var mı?</summary><p>Şimdilik yalnızca Windows sürümü yayımlanıyor.</p></details>
+    <details><summary>Simülasyon ne kadar doğru?</summary><p>Uygulama yayımlanmış ölçekleme bağıntılarına dayanan yaklaşık bir yıldız modeli kullanır. Gerçek yıldızlarla karşılaştırma uygulamanın içindeki “Model ve gerçek” sayfasındadır; MESA gibi ayrıntılı evrim kodları entegre değildir.</p></details>
+  </section>
+
+  <footer>
+    Star Life Sim · Yıldız Evrimi Simülasyonu · <a href="https://github.com/ceablood/star-life-sim">GitHub</a> · <a href="https://github.com/ceablood/star-life-sim/releases">Sürümler</a>
+  </footer>
+</div>
+
+<script>
+  // İşletim sistemi tespiti: Windows değilse bilgi notu göster
+  (function () {
+    var ua = navigator.userAgent || '';
+    var win = /Windows/i.test(ua);
+    if (!win) document.getElementById('osNote').style.display = 'block';
+  })();
+
+  // Paylaşım bağlantısını kopyala
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var t = document.getElementById('shareUrl').textContent;
+    var done = function () { document.getElementById('copyBtn').textContent = 'Kopyalandı ✓'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+  });
+
+  // Son sürüm bilgisi ve gerçek dosya boyutları (GitHub API, yalnızca okuma)
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  fetch('https://api.github.com/repos/ceablood/star-life-sim/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (j) {
+      document.getElementById('ver').textContent = String(j.tag_name || '').replace(/^v/, '');
+      if (j.published_at) document.getElementById('date').textContent = new Date(j.published_at).toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+      (j.assets || []).forEach(function (a) {
+        var mb = Math.round(a.size / 1048576);
+        if (/Kurulum/.test(a.name)) document.getElementById('dlInfo').textContent = 'Tek tıkla kurulum · masaüstüne kısayol · ' + mb + ' MB';
+      });
+      var html = String(j.body || '').split(/\r?\n/).map(function (l) {
+        var t = esc(l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+        if (/^\s*[-*] /.test(l)) return '<li>' + t.replace(/^\s*[-*] /, '') + '</li>';
+        return t ? '<p>' + t + '</p>' : '';
+      }).join('').replace(/(<li>.*?<\/li>)+/g, function (m) { return '<ul>' + m + '</ul>'; });
+      document.getElementById('notes').innerHTML = html || '<p>—</p>';
+    })
+    .catch(function () {
+      document.getElementById('ver').textContent = 'GitHub’da gör';
+      document.getElementById('notes').innerHTML = '<p><a href="https://github.com/ceablood/star-life-sim/releases/latest">Sürüm notlarını GitHub’da oku</a></p>';
+    });
+</script>
+</body>
+</html>

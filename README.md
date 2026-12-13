@@ -4,12 +4,18 @@ Yıldızların oluşumunu, gelişimini, fiziksel değişimlerini ve yaşamların
 
 ## İndir
 
+**İndirme sayfası:** https://ceablood.github.io/star-life-sim/
+
+Doğrudan bağlantılar (her zaman son sürüm):
+- Kurulum: https://github.com/ceablood/star-life-sim/releases/latest/download/StarLifeSim-Kurulum.exe
+- Taşınabilir: https://github.com/ceablood/star-life-sim/releases/latest/download/StarLifeSim-Tasinabilir.exe
+
 **[Son sürümü indir (Releases)](../../releases/latest)**
 
 | Dosya | Açıklama |
 |---|---|
-| `StarLifeSim-Tasinabilir-3.0.0.exe` | Taşınabilir: kurulum gerekmez, çift tıklayıp aç. |
-| `Star.Life.Sim.Setup.3.0.0.exe` | Kurulum sihirbazı: Başlat menüsüne ve masaüstüne kısayol ekler. |
+| `StarLifeSim-Tasinabilir.exe` | Taşınabilir: kurulum gerekmez, çift tıklayıp aç. |
+| `StarLifeSim-Kurulum.exe` | Tek tıkla kurulum: soru sormadan kurulur, masaüstüne kısayol ekler. |
 
 > Dosyalar dijital olarak imzalı değildir; Windows "SmartScreen" uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** ile açılır. İnternet bağlantısı gerekmez.
 
