@@ -1,6 +1,6 @@
-# Star Life Sim — Yıldız Evrimi Simülasyonu
+# Star Life — Yıldızların Yaşamı
 
-Yıldızların oluşumunu, gelişimini, fiziksel değişimlerini ve yaşamlarının son evrelerini 3B görselleştirme, gerçek zamanlı grafikler ve eğitim modülleriyle anlatan **öğretici masaüstü simülasyonu** (Windows, Türkçe).
+Yıldızların doğumunu ve yaşamını **gerçek gözlem verileriyle** ve **yüksek grafikli 3B görünümlerle** anlatan ücretsiz, Türkçe, çevrimdışı masaüstü uygulaması (Windows).
 
 ## İndir
 
@@ -14,20 +14,28 @@ Doğrudan bağlantılar (her zaman son sürüm):
 
 | Dosya | Açıklama |
 |---|---|
-| `StarLifeSim-Tasinabilir.exe` | Taşınabilir: kurulum gerekmez, çift tıklayıp aç. |
 | `StarLifeSim-Kurulum.exe` | Tek tıkla kurulum: soru sormadan kurulur, masaüstüne kısayol ekler. |
+| `StarLifeSim-Tasinabilir.exe` | Taşınabilir: kurulum gerekmez, çift tıklayıp aç. |
 
 > Dosyalar dijital olarak imzalı değildir; Windows "SmartScreen" uyarısı gösterebilir. **Ek bilgi → Yine de çalıştır** ile açılır. İnternet bağlantısı gerekmez.
 
-## Neler var?
+## 6.0'da neler var?
 
-- **Yıldız simülatörü:** moleküler buluttan kalıntıya kadar bütün yaşam; kütle, metal bolluğu, dönme ve kütle kaybı ayarları; 3B görünüm (GPU/WebGL2 ya da CPU işleyici), tıklanabilir kesit, 5 kamera modu, zaman kontrolleri, kaydet/yükle.
-- **Bilimsel inceleme:** 13 gerçek zamanlı grafik ve H-R diyagramı, CSV dışa aktarma.
-- **45 laboratuvar:** yıldız oluşumu, Güneş, yıldızın içi, füzyon, tayf ve renk, kümeler ve yaş, değişen yıldızlar, çift yıldızlar ve kütleçekim dalgaları, yıldız kalıntıları, elementlerin kökeni, çekirdek haritası (s/r süreci), gezegen oluşumu, yörüngeler, yaşanabilir bölge, ötegezegenler, yıldız nüfusu, boyut karşılaştırma, yıldız atmosferi, pp zinciri ağı, süpernova kalıntıları, kütleçekimsel mercek, asterosismoloji, kozmoloji, toz sönümlemesi, galaksi dönme eğrisi, yığılma diski, beyaz cüce soğuması, nötron yıldızı, yıldız rüzgârları, yıldızlararası ortam, gezegenimsi bulutsu, titreşen yıldızlar, MK sınıflaması, fotometri, SB2 çiftleri, gama ışını patlamaları, gelgit yırtılması, küme dinamiği (N-cisim), mesafe merdiveni, yaş belirleme, ötegezegen atmosferi, kimyasal evrim, örten çiftler, sinkrotron ışıması, gelgit ve Roche sınırı.
-- **Karşılaştırma araçları:** yıldız karşılaştırma, H-R yarışı, araştırma görevleri.
-- **Eğitim:** 55 konu anlatımı, 266 terimlik sözlük, 245 soruluk sınav, 22 sınıf etkinliği, 14 ders planlı öğretmen kılavuzu, kavram kartları, gökyüzü rehberi (Türkiye’den gerçek zamanlı), kozmik zaman çizelgesi, yakın yıldızlar 3B haritası, takımyıldız haritası, gözlem planlayıcı, ışık kirliliği, uzay görevleri, sınav kitapçığı oluşturucu, sunum modu, veri laboratuvarı, ilerleme rozetleri, sesli anlatım, bilim insanları, ünlü yıldız olayları, meraklı sorular, hesap makinesi.
-- **Bilimsel dürüstlük:** model çıktıları ile ölçülmüş referans veriler ayrı gösterilir; "Model ve gerçek" sayfası sapmaları sayısal olarak verir. MESA/Astropy/NASA/ESA veri hatları entegre değildir.
+- **Açılışta öğretici karşılama ekranı:** uygulamanın ne olduğunu, menünün nasıl kullanıldığını ve nereden başlanacağını gösterir.
+- **Sade menü:** sol üstte simgeler; bir simgenin üzerine gelince sayfalar kısa tanımlarıyla açılır. "⋯ Daha fazla" altında ek bölümler.
+- **Yakından gör (Nova grafik motoru):** 12 gerçek bölge 3B ve hacimsel olarak — Samanyolu, Orion A, B213 filamenti, L1544, B68, L1527, HH 211, HL Tau, Orion proplydleri, Yaratılış Sütunları, Kozmik Uçurumlar, Orion Bulutsusu Kümesi.
+  - HDR çizim, ACES/AgX ton eşleme, ışıma, zamansal kenar yumuşatma, FXAA
+  - Hacimsel ışın yürütme, öz-gölgeleme, GPU'da pişirilen 3B gürültü, GPU parçacıkları (600 000'e kadar)
+  - Düşük → Ultra, 4K ve 8K kalite; 60/120/144/240 fps hedefi; uyarlamalı çözünürlük; kare hızı sınırı kaldırıldı
+  - Görünür ↔ kızılötesi geçişi, ölçek yolculuğu (Samanyolu'ndan gezegen diskine), 8K ekran görüntüsü
+- **Yıldız oluşumu:** 30'a yakın ayrıntılı bölüm (bulutlar, türbülans, manyetik alan, astrokimya, toz, 1B/2B hidrodinamik, SPH, önyıldızlar, diskler, jetler, kümeler, geri besleme, ilk yıldızlar…). Eski ek laboratuvarlar kaldırıldı.
+- **Uzay teleskopları, gökyüzü atlası, Türkiye ve uzay, kaynakça:** gerçek görev ve kurum verileri, her sayfanın altında kaynak.
+- **Okunaklı grafikler:** üzerine gelince değerler, birimler, log eksen çentikleri, lejantlar, tutarlı renkler.
 
 ## Sistem gereksinimleri
 
-Windows 10/11 (64 bit). Ekran kartı önerilir ama zorunlu değildir: WebGL2 yoksa CPU işleyici devreye girer.
+Windows 10/11 (64 bit). WebGL2 destekli ekran kartı; Yakından gör için ayrık ekran kartı önerilir (4K/8K için 4 GB+ bellek). Kare hızı ekran kartına bağlıdır; tümleşik grafiklerde uyarlamalı çözünürlük kendiliğinden devreye girer.
+
+## Lisans
+
+MIT
