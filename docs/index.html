@@ -83,9 +83,25 @@
   .steps div { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; }
   .steps div::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #1a1208; font-weight: 800; }
 
-  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--muted); margin: 8px 0 0; }
+  .facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 10px 0 30px; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+  .fact b { display: block; font-size: 30px; color: var(--acc); }
+  .fact span { color: var(--muted); font-size: 13px; }
+  .rel { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+  .news ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .news li { margin: 6px 0; }
+  .news b { color: var(--text); }
+  code { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; color: var(--acc2); }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .cols > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .cols h4 { margin: 0 0 6px; color: var(--acc); }
+  .cols ul { margin: 0; padding-left: 16px; font-size: 13.5px; color: var(--muted); }
+  .cols li { margin: 6px 0; }
+  .cols li b { color: var(--text); }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
+  table.spec thead th { color: var(--acc); font-weight: 700; border-bottom: 1px solid var(--line2); width: auto; }
+  table.scenes td:first-child { font-weight: 600; white-space: nowrap; }
+  table.spec tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
 
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
@@ -96,7 +112,8 @@
 
   @media (max-width: 880px) {
     .hero { grid-template-columns: 1fr; min-height: auto; }
-    .shots { grid-template-columns: 1fr; }
+    .shots, .rel, .cols, .cols2 { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
     nav.top { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { #sky { display: none; } }
@@ -106,7 +123,7 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <header class="top">
   <a class="brand" href="#"><i></i>STAR LIFE</a>
-  <nav class="top"><a href="#neler">Neler var</a><a href="#grafik">Grafik motoru</a><a href="#veri">Gerçek veriler</a><a href="#kurulum">Kurulum</a><a href="#sss">SSS</a></nav>
+  <nav class="top"><a href="#release">Bu sürüm</a><a href="#neler">Neler var</a><a href="#grafik">Grafik motoru</a><a href="#veri">Gerçek veriler</a><a href="#bolumler">Bölümler</a><a href="#sahneler">Sahneler</a><a href="#kurulum">Kurulum</a></nav>
 </header>
 <main>
   <div class="wrap">
@@ -124,7 +141,7 @@
             <span>Taşınabilir sürüm (kurulumsuz)</span><small>StarLifeSim-Tasinabilir.exe · <span data-size="portable">~110 MB</span></small>
           </a>
           <div class="note-os" id="osNote">Bu uygulama Windows 10/11 içindir. Bu cihazda açılmayabilir.</div>
-          <div class="meta">Sürüm <b id="ver">6.0.0</b> · <a href="https://github.com/ceablood/star-life-sim/releases">Tüm sürümler</a> · İnternet bağlantısı gerekmez</div>
+          <div class="meta">Sürüm <b id="ver">6.1.0</b> · <a href="https://github.com/ceablood/star-life-sim/releases">Tüm sürümler</a> · İnternet bağlantısı gerekmez</div>
         </div>
       </div>
       <div class="stage">
@@ -133,51 +150,191 @@
       </div>
     </section>
 
+    <section class="facts">
+      <div class="fact"><b data-count="40">40+</b><span>bölüm ve sayfa</span></div>
+      <div class="fact"><b>26</b><span>3B yüksek grafikli sahne</span></div>
+      <div class="fact"><b>16K</b><span>döşemeli görüntü alma (15360×8640)</span></div>
+      <div class="fact"><b>240</b><span>fps'e kadar hedef kare hızı</span></div>
+      <div class="fact"><b>0</b><span>internet, hesap ya da reklam</span></div>
+    </section>
+
+    <section id="release" class="rel">
+      <div>
+        <div class="kicker">Bu sürüm</div>
+        <h2>Sürüm <span id="ver2">6.1.0</span> bilgileri</h2>
+        <table class="spec">
+          <tr><th>Yayın tarihi</th><td id="relDate">—</td></tr>
+          <tr><th>Kurulum dosyası</th><td>StarLifeSim-Kurulum.exe · <span data-size="setup">~120 MB</span> · Başlat menüsüne ve masaüstüne kısayol ekler, Denetim Masası'ndan kaldırılabilir</td></tr>
+          <tr><th>Taşınabilir dosya</th><td>StarLifeSim-Tasinabilir.exe · <span data-size="portable">~110 MB</span> · Kurulmaz; USB bellekten ya da okul bilgisayarlarından doğrudan çalışır</td></tr>
+          <tr><th>SHA-256 (kurulum)</th><td><code id="shaSetup">GitHub sürüm sayfasında</code></td></tr>
+          <tr><th>SHA-256 (taşınabilir)</th><td><code id="shaPortable">GitHub sürüm sayfasında</code></td></tr>
+          <tr><th>Toplam indirme</th><td id="dlCount">—</td></tr>
+          <tr><th>Altyapı</th><td>Electron (Chromium + Node.js), WebGL2, Canvas 2D; tamamı JavaScript, dış kütüphane yok</td></tr>
+          <tr><th>Dil</th><td>Türkçe (arayüz, anlatımlar, sözlük ve sesli anlatım)</td></tr>
+          <tr><th>Lisans</th><td>MIT — kaynak kodu GitHub'da açık</td></tr>
+        </table>
+      </div>
+      <div class="card news">
+        <h3>Bu sürümde yeni</h3>
+        <ul id="newsList">
+          <li><b>Nova grafik motoru 2:</b> ışık huzmeleri, mercek parlaması, kamera hareket bulanıklığı, odak bulanıklığı, keskinleştirme, renk derecelendirme ve hazır görünümler (Doğal, Webb, Hubble, Sinematik, Saf veri).</li>
+          <li><b>11 yeni 3B sahne:</b> Güneş'in yüzeyi, Rho Ophiuchi, Boğa bulutu, HH 30, HH 46/47, FU Orionis, L1448 IRS3B, Sgr B2, Tarantula, NGC 346, Mistik Dağ.</li>
+          <li><b>Yıldız galerisi:</b> Güneş, Sirius, Vega, Altair, Betelgeuse, Antares, VY CMa ve diğerleri ölçülmüş değerleriyle: granül, kenar kararması, basıklık, toz zarfı.</li>
+          <li><b>Simülasyonlar 3B:</b> gaz kutusu ve SPH bulutu için yoğunluk manzarası, bulut çöküşü ve disk evrimi için hacim görünümü, gerçek koordinatlı gök küresi.</li>
+          <li><b>Tarihçe:</b> 1644'ten bugüne 159 olay ve 166 hakemli yayın: zaman çizelgesi, dönemler, fikirlerin evrimi, kaynakça.</li>
+          <li><b>Video ve görüntü:</b> sahne turları, WebM video kaydı, dikişsiz döşemeli 8K/16K PNG.</li>
+          <li><b>Optimizasyon:</b> durgun kamerada hacim yeniden kullanımı, uyarlamalı ışın adımı, gölgelendirici ön ısıtma; metin sayfaları 60 fps ile sınırlı.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="neler">
       <div class="kicker">Neler var?</div>
       <h2>Açılışta seni karşılayan, adım adım öğreten bir uygulama</h2>
-      <p class="sub">Uygulama açıldığında kısa bir karşılama ekranı neyin nerede olduğunu gösterir. Menü sol üstteki simgelerde durur; bir simgenin üzerine gelince sayfalar kısa tanımlarıyla açılır.</p>
+      <p class="sub">Uygulama açıldığında beş adımlık bir karşılama ekranı neyin nerede olduğunu gösterir. Menü sol üstteki simgelerde durur; bir simgenin üzerine gelince sayfalar kısa tanımlarıyla açılır. Her sayfanın altında verilerin kaynağı yazar.</p>
       <div class="grid">
-        <div class="card"><div class="ico">✦</div><h3>Yıldız oluşumu</h3><p>Moleküler bulutlar, Jeans ve virial dengesi, türbülans, manyetik alan, astrokimya, toz, çöküş, önyıldızlar, diskler, jetler, kümeler, geri besleme, ilk yıldızlar — 30'a yakın bölüm.</p></div>
-        <div class="card"><div class="ico">🔭</div><h3>Yakından gör</h3><p>12 gerçek bölge 3B ve yüksek grafikle: Samanyolu, Orion A, B213 filamenti, L1544, B68, L1527, HH 211, HL Tau, proplydler, Yaratılış Sütunları, Kozmik Uçurumlar, Orion kümesi.</p></div>
-        <div class="card"><div class="ico">★</div><h3>Yıldızların yaşamı</h3><p>Güneş'i ve başka yıldızları doğumdan son evreye izle; H–R diyagramı, iç yapı, karşılaştırma ve ölçülmüş yıldız kataloğu.</p></div>
-        <div class="card"><div class="ico">🛰</div><h3>Uzay teleskopları</h3><p>Webb, Hubble, Spitzer, Chandra, Herschel, SPHEREx ve diğerleri: dalga boyu kapsamı, çözünürlük hesabı ve yıldız oluşumu bulguları.</p></div>
-        <div class="card"><div class="ico">🚀</div><h3>Türkiye ve uzay</h3><p>Türk astronotlar, uydular, gözlemevleri ve TUG/DAG'dan bu gece hangi bulutsunun görülebileceğini hesaplayan gözlem planlayıcı.</p></div>
-        <div class="card"><div class="ico">📈</div><h3>Okunaklı grafikler</h3><p>Bütün grafiklerde üzerine gelince değerler, birimler, logaritmik eksen çentikleri ve tutarlı renkler; veriler CSV olarak indirilebilir.</p></div>
-        <div class="card"><div class="ico">📚</div><h3>Eğitim</h3><p>Konu anlatımları, sözlük, sınavlar, sınıf etkinlikleri, öğretmen kılavuzu ve sesli anlatım.</p></div>
-        <div class="card"><div class="ico">📑</div><h3>Kaynakça</h3><p>Her sayfanın altında verilerin kaynağı; ayrıca bütün kaynakları kuruma göre süzüp arayabileceğin bir kaynakça sayfası.</p></div>
+        <div class="card"><div class="ico">✦</div><h3>Yıldız oluşumu</h3><p>Moleküler bulutlardan ana kola kadar 30'u aşkın bölüm; her biri sekmeli, etkileşimli ve ölçülmüş verilerle karşılaştırmalı.</p></div>
+        <div class="card"><div class="ico">🔭</div><h3>Yakından gör</h3><p>Gerçek yıldız doğum bölgeleri 3B ve hacimsel ışıkla: döndür, yaklaş, kızılötesine geç, Samanyolu'ndan gezegen diskine ölçek yolculuğu yap.</p></div>
+        <div class="card"><div class="ico">★</div><h3>Yıldızların yaşamı</h3><p>Güneş'i ve 0,1–100 M☉ arası yıldızları doğumdan son evreye izle: H–R diyagramı, iç yapı, enerji kaynakları, karşılaştırma ve kayıt.</p></div>
+        <div class="card"><div class="ico">🛰</div><h3>Uzay teleskopları</h3><p>Webb, Hubble, Spitzer, Chandra, Herschel, WISE, SPHEREx, Roman ve diğerleri: ayna çapı, dalga boyu, çözünürlük ve bulgular.</p></div>
+        <div class="card"><div class="ico">🗺</div><h3>Doğum yerleri atlası</h3><p>14 bölgenin gökyüzü konumu, uzaklığı, gözlendiği teleskop ve görünür ↔ kızılötesi karşılaştırması.</p></div>
+        <div class="card"><div class="ico">🚀</div><h3>Türkiye ve uzay</h3><p>Türk astronotlar, uydular, gözlemevleri ve TUG/DAG'dan bu gece hangi bulutsunun görülebileceğini hesaplayan planlayıcı.</p></div>
+        <div class="card"><div class="ico">📚</div><h3>Eğitim</h3><p>Konu anlatımları, bilim tarihi, sözlük, formül hesaplayıcıları, soru bankası, sınıf etkinlikleri ve öğretmen kılavuzu.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>Grafik testi</h3><p>Ekran kartının her sahnede Full HD'den 8K'ya kadar ulaştığı kare hızını ölçer ve en uygun kalite ayarını önerir.</p></div>
       </div>
+    </section>
+
+    <section id="bolumler">
+      <div class="kicker">Bölüm bölüm</div>
+      <h2>Yıldız oluşumu bölümleri</h2>
+      <p class="sub">Her bölüm birkaç sekmeden oluşur; kaydırıcılarla değerleri değiştirip sonucu grafiklerde ve ölçülmüş verilerle karşılaştırırsın.</p>
+      <div class="cols">
+        <div>
+          <h4>Bulutlar ve ortam</h4>
+          <ul>
+            <li><b>Yıldızlararası ortam</b> — ISM evreleri, ısıl denge, H I → H₂ geçişi, C⁺/C/CO katmanları</li>
+            <li><b>Larson ilişkileri</b> — boyut–hız çizgi genişliği ve kütle–boyut, 273 bulutun ölçümüyle (Solomon vd. 1987; Heyer vd. 2009)</li>
+            <li><b>Türbülans</b> — log-normal yoğunluk dağılımı, yapı fonksiyonu, serbest düşme başına verim</li>
+            <li><b>Manyetik alan</b> — kütle/akı oranı, ambipolar difüzyon, Zeeman ölçümleri (Crutcher 2010)</li>
+            <li><b>Toz</b> — sönümleme eğrisi, yıldız sayımıyla sönümleme haritası, toz salması ve kütle</li>
+            <li><b>Astrokimya</b> — gaz–tane kimya ağı, CO donması, döteryumlanma</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Çöküş ve önyıldız</h4>
+          <ul>
+            <li><b>Öz-kütleçekimli gaz kutusu</b> — 2B hidrodinamik ve FFT kütleçekim, Jeans testiyle doğrulanmış</li>
+            <li><b>SPH bulut</b> — parçacıklarla türbülanslı bulut, filamentler ve yutak parçacıkları</li>
+            <li><b>Çekirdek kütle fonksiyonu</b> — Aquila (Könyves vd. 2015) ve Ophiuchus çekirdekleri ile IMF karşılaştırması</li>
+            <li><b>Bulut çöküşü</b> — küresel Lagrange hidrodinamiği: birinci çekirdek, ikinci çöküş, yığılma</li>
+            <li><b>Önyıldız evrimi</b> — döteryum yanması, doğum çizgisi, Hayashi ve Henyey izleri</li>
+            <li><b>Önyıldız sınıfları</b> — Sınıf 0/I/II/III, tayf eğimi ve gerçek kaynakların SED'leri</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Diskler, jetler, kümeler</h4>
+          <ul>
+            <li><b>Diskler</b> — viskoz evrim, fotobuharlaşma, Toomre Q, toz sürüklenmesi</li>
+            <li><b>Disk ömürleri</b> — 20'yi aşkın genç kümede disk oranı ve yaş (Mamajek 2009; Ribas vd. 2014)</li>
+            <li><b>Jetler</b> — Herbig–Haro düğümleri, yay şokları, akıntı momentumu</li>
+            <li><b>Çoklu yıldızlar</b> — kütleye göre çokluluk oranı (Moe &amp; Di Stefano 2017), disk parçalanması</li>
+            <li><b>Kümeler ve IMF</b> — Kroupa/Chabrier/Salpeter, gaz atımı, kütle ayrışması</li>
+            <li><b>Geri besleme</b> — H II bölgeleri, rüzgâr kabarcıkları, ışınım basıncı</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Büyük ölçek</h4>
+          <ul>
+            <li><b>Yıldız oluşum yasaları</b> — Kennicutt–Schmidt, yoğun gaz ilişkisi (Gao &amp; Solomon 2004)</li>
+            <li><b>Kozmik geçmiş</b> — evrenin yıldız oluşum hızı, kırmızıya kayma 0–8 (Madau &amp; Dickinson 2014)</li>
+            <li><b>İlk yıldızlar</b> — H₂ soğuması, mini haleler, kozmik şafak</li>
+            <li><b>Kahverengi cüceler</b> — yanma sınırları, soğuma izleri, tayf türleri</li>
+            <li><b>Doğum bölgeleri</b> — Orion, Boğa, Yılancı, Kartal, Karina, 30 Doradus</li>
+            <li><b>Bulut–yıldız yolculuğu</b> — on evrede anlatımlı 3B canlandırma</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sahneler">
+      <div class="kicker">Yakından gör</div>
+      <h2>3B sahneler ve dayandıkları ölçümler</h2>
+      <p class="sub">Sahneler gerçek fotoğraf değildir: bölgelerin yayımlanmış boyut, yoğunluk, sıcaklık ve uzaklık ölçülerinden üretilen hacimsel modellerdir. Ölçek çubuğu ve etiketler gerçek boyutları gösterir.</p>
+      <table class="spec scenes">
+        <thead><tr><th>Sahne</th><th>Ne görürsün</th><th>Dayandığı ölçüm</th></tr></thead>
+        <tbody>
+          <tr><td>Samanyolu</td><td>Sarmal kollar ve büyük doğum bölgeleri</td><td>R₀ = 8,15 kpc (Reid vd. 2019)</td></tr>
+          <tr><td>Orion A</td><td>Dev molekül bulutu, Orion Bulutsusu</td><td>≈ 400 pc, ≈ 10⁵ M☉ (Großschedl vd. 2018)</td></tr>
+          <tr><td>Rho Ophiuchi</td><td>En yakın kümeli doğum bölgesi, gömülü yıldızlar</td><td>≈ 139 pc (Ortiz-León vd. 2018)</td></tr>
+          <tr><td>B213 filamenti</td><td>Boğa bulutunda çekirdek dizisi</td><td>genişlik ≈ 0,1 pc (Palmeirim vd. 2013)</td></tr>
+          <tr><td>B68 küreciği</td><td>Bonnor–Ebert küresi</td><td>≈ 2 M☉, ≈ 12 500 AU (Alves vd. 2001)</td></tr>
+          <tr><td>L1544 çekirdeği</td><td>Çöküş öncesi yoğun çekirdek</td><td>merkez n ≈ 10⁷ cm⁻³ (Keto &amp; Caselli 2010)</td></tr>
+          <tr><td>L1527</td><td>Kenardan önyıldız, kum saati kaviteleri</td><td>≈ 0,2 M☉ (Tobin vd. 2012)</td></tr>
+          <tr><td>HH 211</td><td>Genç, hızlı moleküler jet</td><td>≈ 100 km/s (Lee vd. 2007)</td></tr>
+          <tr><td>HH 30</td><td>Kenardan disk ve tek yönlü jet</td><td>disk yarıçapı ≈ 250 AU (Burrows vd. 1996)</td></tr>
+          <tr><td>FU Orionis</td><td>Yığılma patlaması, parlak iç disk</td><td>1937'de ≈ 6 kadir parlama (Herbig 1977)</td></tr>
+          <tr><td>L1448 IRS3B</td><td>Kütleçekimsel kararsız diskte üçlü sistem</td><td>Tobin vd. 2016 (ALMA)</td></tr>
+          <tr><td>HL Tau</td><td>Gezegen diskinde halkalar ve boşluklar</td><td>ALMA Partnership 2015</td></tr>
+          <tr><td>T Tauri yıldızı</td><td>Manyetosferik yığılma kolonları</td><td>Bouvier vd. 2007</td></tr>
+          <tr><td>Proplydler</td><td>Orion'da fotobuharlaşan diskler</td><td>O'Dell vd. 1993</td></tr>
+          <tr><td>Yaratılış Sütunları</td><td>M16'da iyonlaşan toz sütunları</td><td>≈ 4 ışık yılı, ≈ 6 500 ışık yılı uzakta (NASA/STScI)</td></tr>
+          <tr><td>Kozmik Uçurumlar</td><td>NGC 3324 kenarı</td><td>Webb 2022 ilk görüntüleri</td></tr>
+          <tr><td>RCW 120</td><td>H II kabarcığı ve tetiklenmiş oluşum</td><td>Deharveng vd. 2009</td></tr>
+          <tr><td>Orion kümesi</td><td>Trapezyum ve genç yıldızlar</td><td>≈ 2 800 yıldız (Hillenbrand 1997)</td></tr>
+          <tr><td>Güneş yüzeyi</td><td>Granüller, lekeler, kromosfer, korona</td><td>5 772 K; granül ~1 000 km (Nordlund vd. 2009)</td></tr>
+          <tr><td>Boğa bulutu</td><td>Paralel filamentler, dağınık genç yıldızlar</td><td>≈ 140 pc, ~2×10⁴ M☉ (Goldsmith vd. 2008)</td></tr>
+          <tr><td>HH 46/47</td><td>Bok küreciğinden iki yönlü akıntı</td><td>Webb NIRCam 2023; Arce vd. 2013</td></tr>
+          <tr><td>Sgr B2</td><td>Galaksi merkezinin dev bulutu</td><td>~10⁷ M☉ (Schmiedeke vd. 2016)</td></tr>
+          <tr><td>Tarantula</td><td>30 Doradus, R136 kümesi</td><td>49,6 kpc (Pietrzyński vd. 2019)</td></tr>
+          <tr><td>NGC 346</td><td>Düşük metallikte yıldız oluşumu</td><td>Küçük Macellan Bulutu, ~61 kpc</td></tr>
+          <tr><td>Mistik Dağ</td><td>Sütun ucundan HH 901/902 jetleri</td><td>Hubble 2010</td></tr>
+          <tr><td>İlk yıldızlar</td><td>Mini halede tek kütleli yıldız</td><td>Bromm 2013</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="grafik">
       <div class="kicker">Nova grafik motoru</div>
       <h2>8K'ya kadar çözünürlük, yüksek kare hızı</h2>
-      <p class="sub">Yıldız oluşum bölgeleri, kendi yazdığımız WebGL2 tabanlı "Nova" motoruyla hacimsel olarak çizilir: bulutun içinden geçen ışık, tozun gölgesi ve saçılması, iyonize gazın salması tek tek hesaplanır.</p>
+      <p class="sub">Sahneler uygulamanın kendi WebGL2 motoruyla hacimsel olarak çizilir: bulutun içinden geçen ışık, tozun gölgesi ve saçılması, iyonize gazın salması her karede hesaplanır.</p>
       <div class="grid">
-        <div class="card"><h3>HDR çizim hattı</h3><p>16 bit kayan noktalı çizim, ACES/AgX ton eşleme, çok düzeyli ışıma (bloom), zamansal kenar yumuşatma (TAA) ve FXAA.</p></div>
-        <div class="card"><h3>Hacimsel ışın yürütme</h3><p>Enerji korunumlu tümleme, Henyey–Greenstein saçılması, öz-gölgeleme, GPU'da pişirilen 3B gürültü dokusu ve boş alan atlama.</p></div>
-        <div class="card"><h3>Görünür ↔ kızılötesi</h3><p>Tek tuşla kızılötesine geç: toz saydamlaşır, gömülü genç yıldızlar ve sıcak toz belirir — Webb'in yaptığı gibi.</p></div>
-        <div class="card"><h3>Kalite ve kare hızı</h3><p>Düşük, Orta, Yüksek, Ultra, 4K ve 8K ön ayarları; 60/120/144/240 fps hedefi ve GPU süresine göre uyarlamalı çözünürlük. Kare hızı sınırı kaldırılmıştır.</p></div>
-        <div class="card"><h3>8K ekran görüntüsü</h3><p>Herhangi bir sahneden 7680×4320 PNG görüntü al (ekran kartının izin verdiği en büyük boyuta kadar).</p></div>
-        <div class="card"><h3>Ölçek yolculuğu</h3><p>Kamerayla Samanyolu'ndan bir gezegen diskine kadar kesintisiz yaklaş; ölçek çubuğu kiloparsekten AU'ya kendiliğinden geçer.</p></div>
+        <div class="card"><h3>HDR çizim hattı</h3><p>16 bit kayan noktalı çizim, ACES/AgX ton eşleme, çok düzeyli ışıma, zamansal kenar yumuşatma (TAA) ve FXAA.</p></div>
+        <div class="card"><h3>Hacimsel ışın yürütme</h3><p>Enerji korunumlu tümleme, Henyey–Greenstein saçılması, öz-gölgeleme, GPU'da pişirilen 3B gürültü ve boş alan atlama.</p></div>
+        <div class="card"><h3>Sinematik efektler</h3><p>Işık huzmeleri, odak bulanıklığı, kamera hareket bulanıklığı, mercek parlaması, keskinleştirme ve renk derecelendirme; her biri Grafik ayarları sayfasından ayrı açılıp kapanır.</p></div>
+        <div class="card"><h3>Görünür ↔ kızılötesi</h3><p>Tek tuşla kızılötesine geç: toz saydamlaşır, gömülü genç yıldızlar ve sıcak toz belirir.</p></div>
+        <div class="card"><h3>Uyarlamalı kalite</h3><p>Düşük'ten 8K'ya ön ayarlar; 60/120/144/240 fps hedefi. Kare süresi aşılırsa iç çözünürlük ve ışın adımı kendiliğinden azalır.</p></div>
+        <div class="card"><h3>8K / 16K görüntü</h3><p>Döşemeli çizimle ekran kartının sınırından bağımsız olarak 7680×4320 ya da 15360×8640 PNG; parçalar dikişsiz birleştirilir.</p></div>
       </div>
-      <div class="chain"><span>Samanyolu · 30 kpc</span><b>→</b><span>Molekül bulutu · 25 pc</span><b>→</b><span>Filament · 0,1 pc genişlik</span><b>→</b><span>Çekirdek · 20 000 AU</span><b>→</b><span>Önyıldız · 1 000 AU</span><b>→</b><span>Gezegen diski · 100 AU</span></div>
-      <p class="meta" style="margin-top:16px">Kare hızı ekran kartına bağlıdır: ayrık bir ekran kartında Orta/Yüksek ayarlarda 120 fps üstü hedeflenir; tümleşik grafiklerde uyarlamalı çözünürlük kendiliğinden devreye girer.</p>
+      <table class="spec" style="margin-top:22px">
+        <thead><tr><th>Kalite</th><th>İç çözünürlük</th><th>Hacim çözünürlüğü</th><th>Işın adımı</th><th>Önerilen donanım</th></tr></thead>
+        <tbody>
+          <tr><td>Düşük</td><td>%50</td><td>%30</td><td>28</td><td>Tümleşik grafik</td></tr>
+          <tr><td>Orta</td><td>%75</td><td>%35</td><td>40</td><td>Yeni tümleşik / giriş seviyesi ayrık</td></tr>
+          <tr><td>Yüksek</td><td>%100</td><td>%50</td><td>64</td><td>Orta seviye ayrık ekran kartı</td></tr>
+          <tr><td>Ultra</td><td>%150 (süper örnekleme)</td><td>%60</td><td>96</td><td>Üst seviye ekran kartı</td></tr>
+          <tr><td>4K Ultra</td><td>3840×2160</td><td>%50</td><td>112</td><td>8 GB+ ekran belleği</td></tr>
+          <tr><td>8K Ultra</td><td>7680×4320</td><td>%50</td><td>128</td><td>12 GB+ ekran belleği</td></tr>
+        </tbody>
+      </table>
+      <div class="chain"><span>Samanyolu · 30 kpc</span><b>→</b><span>Molekül bulutu · 25 pc</span><b>→</b><span>Filament · 0,1 pc</span><b>→</b><span>Çekirdek · 20 000 AU</span><b>→</b><span>Önyıldız · 1 000 AU</span><b>→</b><span>Gezegen diski · 100 AU</span><b>→</b><span>Yıldız yüzeyi · 0,05 AU</span></div>
+      <p class="meta" style="margin-top:16px">Kare hızı ekran kartına bağlıdır. Uygulamadaki "Grafik testi" sayfası kendi bilgisayarındaki gerçek değerleri ölçer.</p>
     </section>
 
     <section id="veri">
       <div class="kicker">Gerçek veriler</div>
       <h2>Gösterilen her şeyin bir kaynağı var</h2>
-      <p class="sub">Uygulama internet bağlantısı olmadan çalışır; veriler programın içinde saklanır ve her sayfanın altında kaynağı yazar. Birkaç örnek:</p>
+      <p class="sub">Veriler programın içinde saklanır; her sayfanın altında kaynağı yazar ve bütün kaynaklar Kaynakça sayfasında aranabilir. Bazı örnekler:</p>
       <table class="spec">
-        <tr><th>Orion A uzaklığı</th><td>≈ 400 pc (Menten vd. 2007; Gaia ile Großschedl vd. 2018)</td></tr>
+        <tr><th>Larson ilişkisi</th><td>σ ≈ 0,72 km/s · (L/pc)^0,5 — Galaksi diskindeki 273 molekül bulutu (Solomon vd. 1987)</td></tr>
+        <tr><th>Çekirdek kütle fonksiyonu</th><td>Herschel Aquila: 446 bağlı çekirdek, tepe ≈ 0,6 M☉ (Könyves vd. 2015)</td></tr>
+        <tr><th>Disk ömrü</th><td>e-katlama süresi ≈ 2,5 Myr (Mamajek 2009)</td></tr>
+        <tr><th>Kozmik yıldız oluşumu</th><td>z ≈ 1,9'da tepe, ≈ 3,5 milyar yıl önce (Madau &amp; Dickinson 2014)</td></tr>
+        <tr><th>Kennicutt–Schmidt</th><td>Σ_SFR ∝ Σ_gaz^1,4 (Kennicutt 1998)</td></tr>
+        <tr><th>Manyetik alan</th><td>B_maks ≈ 10 μG · (n/300 cm⁻³)^0,65 (Crutcher vd. 2010)</td></tr>
         <tr><th>Filament genişliği</th><td>≈ 0,1 pc (Herschel; Arzoumanian vd. 2011)</td></tr>
-        <tr><th>B68 küreciği</th><td>Bonnor–Ebert küresi, ≈ 2 M☉, ≈ 12 500 AU (Alves, Lada &amp; Lada 2001)</td></tr>
-        <tr><th>L1527 önyıldızı</th><td>≈ 0,2 M☉, Kepler diski ~50–100 AU (Tobin vd. 2012)</td></tr>
-        <tr><th>HL Tau halkaları</th><td>ALMA 2014 gözlemi, belirgin boşluklar ≈ 13, 32, 42, 50, 64, 74, 81 AU (ALMA Partnership 2015)</td></tr>
-        <tr><th>Yaratılış Sütunları</th><td>En uzun sütun ≈ 4 ışık yılı, uzaklık ≈ 6 500 ışık yılı (NASA/STScI)</td></tr>
-        <tr><th>Güneş'in merkeze uzaklığı</th><td>≈ 8,2 kpc (GRAVITY 2019; Reid vd. 2019)</td></tr>
-        <tr><th>Teleskoplar</th><td>Ayna çapı, dalga boyu, fırlatma tarihi: görev sayfalarından</td></tr>
+        <tr><th>HL Tau halkaları</th><td>Boşluklar ≈ 13, 32, 42, 50, 64, 74, 81 AU (ALMA Partnership 2015)</td></tr>
+        <tr><th>Teleskoplar</th><td>Ayna çapı, dalga boyu, fırlatma tarihi: NASA, ESA ve STScI görev sayfaları</td></tr>
+        <tr><th>Türkiye</th><td>Gözlemevi konumları, uydular, astronot görevleri: Türkiye Uzay Ajansı ve TÜBİTAK duyuruları</td></tr>
       </table>
     </section>
 
@@ -191,36 +348,46 @@
       <div class="kicker">Kurulum</div>
       <h2>Bir dakikada hazır</h2>
       <div class="steps">
-        <div><span><b>Kurulum dosyasını indir</b> (yukarıdaki sarı düğme). İstersen kurulum gerektirmeyen taşınabilir sürümü de seçebilirsin.</span></div>
-        <div><span><b>Çift tıkla.</b> Dosya dijital olarak imzalı olmadığı için Windows "SmartScreen" uyarısı gösterebilir: <i>Ek bilgi → Yine de çalıştır</i>.</span></div>
+        <div><span><b>Kurulum dosyasını indir</b> (yukarıdaki sarı düğme). Kurulum istemiyorsan taşınabilir sürümü seç.</span></div>
+        <div><span><b>Çift tıkla.</b> Dosya bir sertifikayla imzalı olmadığından Windows SmartScreen uyarı gösterebilir: <i>Ek bilgi → Yine de çalıştır</i>.</span></div>
         <div><span><b>Karşılama ekranını izle</b> ve nereden başlamak istediğini seç: Güneş'in yaşamı, bir yıldızın doğuşu ya da Yakından gör.</span></div>
+        <div><span><b>Grafik testini çalıştır</b> (⋯ Daha fazla → Grafik testi): ekran kartına en uygun kalite ayarını önerir.</span></div>
       </div>
-      <h3 style="margin-top:28px">Sistem gereksinimleri</h3>
-      <table class="spec">
-        <tr><th>İşletim sistemi</th><td>Windows 10 / 11, 64 bit</td></tr>
-        <tr><th>Ekran kartı</th><td>WebGL2 destekli herhangi bir ekran kartı; Yakından gör için ayrık ekran kartı önerilir (4K/8K için 4 GB+ bellek)</td></tr>
-        <tr><th>Bellek</th><td>4 GB RAM (8 GB önerilir)</td></tr>
-        <tr><th>Disk</th><td>≈ 400 MB</td></tr>
-        <tr><th>İnternet</th><td>Gerekmez</td></tr>
-      </table>
-    </section>
-
-    <section id="sss">
-      <div class="kicker">Sık sorulan sorular</div>
-      <h2>Sorular</h2>
-      <details><summary>Ücretsiz mi?</summary><p>Evet. Reklam, hesap ya da internet bağlantısı yok.</p></details>
-      <details><summary>Windows neden uyarı veriyor?</summary><p>Dosya bir sertifikayla imzalı değil. "Ek bilgi → Yine de çalıştır" ile açılır.</p></details>
-      <details><summary>Görüntüler gerçek fotoğraf mı?</summary><p>Hayır. Yakından gör sahneleri, bölgelerin yayımlanmış ölçülerinden (boyut, yoğunluk profili, uzaklık) üretilen bilimsel canlandırmalardır; gerçek fotoğraflar için kaynak bağlantıları verilir.</p></details>
-      <details><summary>Kare hızım düşük, ne yapmalıyım?</summary><p>Yakından gör'de kaliteyi "Orta" ya da "Düşük" yap; uyarlamalı çözünürlük açıkken uygulama hedef kare hızına göre kendini ayarlar. Dizüstü bilgisayarlarda prize takılıyken ayrık ekran kartı kullanılır.</p></details>
-      <details><summary>Eski sürümdeki laboratuvarlar nerede?</summary><p>6.0 sürümünde konu yıldız oluşumuna odaklandı: eski ek laboratuvarlar kaldırıldı, yerine çok daha ayrıntılı yıldız oluşumu bölümleri geldi.</p></details>
+      <div class="cols2">
+        <div>
+          <h3>Sistem gereksinimleri</h3>
+          <table class="spec">
+            <tr><th></th><th>En az</th><th>Önerilen</th></tr>
+            <tr><th>İşletim sistemi</th><td>Windows 10, 64 bit</td><td>Windows 11, 64 bit</td></tr>
+            <tr><th>İşlemci</th><td>2 çekirdek</td><td>4+ çekirdek</td></tr>
+            <tr><th>Bellek</th><td>4 GB RAM</td><td>8 GB RAM</td></tr>
+            <tr><th>Ekran kartı</th><td>WebGL2 destekli tümleşik grafik</td><td>Ayrık ekran kartı, 4 GB+ (4K/8K için 8 GB+)</td></tr>
+            <tr><th>Disk</th><td>≈ 400 MB</td><td>≈ 400 MB</td></tr>
+            <tr><th>İnternet</th><td colspan="2">Gerekmez</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Klavye kısayolları</h3>
+          <table class="spec">
+            <tr><th>Ctrl + K</th><td>Komut paleti: bütün sayfalarda arama</td></tr>
+            <tr><th>Ctrl + 9</th><td>Yakından gör</td></tr>
+            <tr><th>K</th><td>Yakından gör'de kızılötesi aç/kapa</td></tr>
+            <tr><th>1 – 9</th><td>Yakından gör'de sahne seç</td></tr>
+            <tr><th>H</th><td>Ekran bilgilerini gizle/göster</td></tr>
+            <tr><th>F11</th><td>Tam ekran</td></tr>
+            <tr><th>← →</th><td>Karşılama ekranında adımlar</td></tr>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section>
       <div class="kicker">Kaynaklar</div>
       <ul class="src">
-        <li>NASA görev sayfaları (science.nasa.gov), STScI webbtelescope.org ve hubblesite.org arşivleri</li>
+        <li>NASA görev sayfaları (science.nasa.gov), STScI webbtelescope.org ve hubblesite.org arşivleri, NASA/IPAC</li>
+        <li>ESA (Herschel, Gaia, Planck), ESO ve ALMA basın arşivleri</li>
         <li>Türkiye Uzay Ajansı (tua.gov.tr), TÜBİTAK UZAY, TÜBİTAK Ulusal Gözlemevi, Doğu Anadolu Gözlemevi</li>
-        <li>Hakemli makaleler: NASA ADS üzerinden (ör. McKee &amp; Ostriker 2007; André vd. 2010; ALMA Partnership 2015)</li>
+        <li>Hakemli makaleler, NASA ADS üzerinden (ör. Solomon vd. 1987; McKee &amp; Ostriker 2007; André vd. 2010; Madau &amp; Dickinson 2014; ALMA Partnership 2015; Könyves vd. 2015)</li>
       </ul>
     </section>
   </div>
@@ -333,12 +500,24 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
       if (!j) return;
-      document.getElementById('ver').textContent = (j.tag_name || '').replace(/^v/, '') || '6.0.0';
+      const v = (j.tag_name || '').replace(/^v/, '');
+      if (v) ['ver', 'ver2'].forEach((id) => (document.getElementById(id).textContent = v));
+      if (j.published_at) document.getElementById('relDate').textContent = new Date(j.published_at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+      let total = 0;
       (j.assets || []).forEach((a) => {
         const mb = Math.round(a.size / 1048576) + ' MB';
-        if (/Kurulum/.test(a.name)) document.querySelectorAll('[data-size="setup"]').forEach((e) => (e.textContent = mb));
-        if (/Tasinabilir/.test(a.name)) document.querySelectorAll('[data-size="portable"]').forEach((e) => (e.textContent = mb));
+        total += a.download_count || 0;
+        const sha = a.digest ? a.digest.replace(/^sha256:/, '') : null;
+        if (/Kurulum/.test(a.name)) {
+          document.querySelectorAll('[data-size="setup"]').forEach((e) => (e.textContent = mb));
+          if (sha) document.getElementById('shaSetup').textContent = sha;
+        }
+        if (/Tasinabilir/.test(a.name)) {
+          document.querySelectorAll('[data-size="portable"]').forEach((e) => (e.textContent = mb));
+          if (sha) document.getElementById('shaPortable').textContent = sha;
+        }
       });
+      document.getElementById('dlCount').textContent = total.toLocaleString('tr-TR') + ' (bu sürüm)';
     })
     .catch(() => {});
 </script>
